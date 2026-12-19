@@ -50,6 +50,9 @@ def ingest(request):
     for source in names:
         try:
             records = sources.fetch(source, day, today)
+            if source in sources.PSE_SOURCES and 0 < len(records) < 92:
+                print(json.dumps({"severity": "WARNING",
+                                "message": f"{source} {day}: tylko {len(records)} rekordow"}))
         except Exception as exc:  # jak jedno zrodlo padnie to reszta i tak leci
             errors[source] = repr(exc)
             continue
